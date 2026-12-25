@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Compass, Gift, RotateCcw, Sparkles } from 'lucide-react';
-import { ART_ASSETS, FINALE_SIGNATURE, FINALE_TITLE } from '../data/content';
+import { ART_ASSETS, FINALE_SIGNATURE, FINALE_TITLE, REAL_MEDIA } from '../data/content';
 import { playGiftBurstChime } from '../utils/soundFx';
 import { IllustratedChibi } from './ChibiCouple';
-import { LuminousMoon, RoseDivider, RoseSvg } from './RomanticSvgs';
+import { CornerFlourish, LuminousMoon, RoseDivider, RoseSvg } from './RomanticSvgs';
 import { GlowingButterflySvg, MessengerBunnySvg } from './WorldCharacters';
 
 interface FinaleSectionProps {
@@ -87,16 +87,36 @@ export function FinaleSection({
       <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center text-center">
         <p className="mb-2 text-xs tracking-wide text-[#F2C77B]/90">الخاتمة السينمائية</p>
 
-        <div className="mb-3 flex items-end justify-center gap-3 sm:gap-5">
+        <div className="mb-4 flex items-center justify-center gap-3 sm:gap-5">
           <div className="hidden sm:block" style={{ animation: 'float-slow 3.1s ease-in-out infinite' }}>
             <MessengerBunnySvg className="h-20 w-20" />
           </div>
-          <IllustratedChibi
-            src={ART_ASSETS.chibiEmbrace}
-            alt="يوسف وإيمان"
-            fallbackScene="finale"
-            className="w-52 sm:w-64 md:w-72"
-          />
+          <div className="relative flex items-center justify-center">
+            <CornerFlourish className="pointer-events-none absolute -right-4 -top-4 h-8 w-8" />
+            <CornerFlourish className="pointer-events-none absolute -left-4 -bottom-4 h-8 w-8 -scale-x-100 -scale-y-100" />
+            <div className="h-40 w-40 overflow-hidden rounded-full border-2 border-[#F2C77B] bg-[#180511] shadow-[0_0_52px_-8px_rgba(255,79,145,0.65)] sm:h-48 sm:w-48">
+              <img
+                src={REAL_MEDIA.coupleTogether}
+                alt="يوسف وإيمان"
+                className="h-full w-full object-cover object-center"
+              />
+            </div>
+            <div className="absolute -bottom-2 -left-2 h-14 w-14 overflow-hidden rounded-full border-2 border-[#F2C77B] bg-[#180511] shadow-xl sm:h-16 sm:w-16">
+              <img
+                src={REAL_MEDIA.heartHands}
+                alt="قلب بإيدينا"
+                className="h-full w-full object-cover object-center"
+              />
+            </div>
+          </div>
+          <div className="hidden md:block">
+            <IllustratedChibi
+              src={ART_ASSETS.chibiEmbrace}
+              alt="يوسف وإيمان"
+              fallbackScene="finale"
+              className="w-36"
+            />
+          </div>
           <div className="hidden sm:block" style={{ animation: 'float-tiny 2.4s ease-in-out infinite' }}>
             <GlowingButterflySvg className="h-20 w-20" />
           </div>

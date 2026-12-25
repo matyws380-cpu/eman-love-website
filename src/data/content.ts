@@ -1,7 +1,16 @@
 export const START_DATE = new Date(2026, 2, 24, 0, 0, 0); // 24 مارس 2026
 export const PASSCODE = '24032026';
 
-export const AUDIO_SRC = './M.mp3';
+export const AUDIO_SRC = '/assets/aistudio/M_cbe797da.mp3';
+
+export const REAL_MEDIA = {
+  emanBacklit: '/assets/aistudio/2_8d8588f2.jpg',
+  coupleTogether: '/assets/aistudio/9_c274b5fa.jpg',
+  heartHands: '/assets/aistudio/10_87a6fcd5.jpg',
+  emanRedFlower: '/assets/aistudio/1_a3865955.jpg',
+  emanDenimSmile: '/assets/aistudio/3_ae8b5e83.jpg',
+  emanPinkBows: '/assets/aistudio/7_8662ec4a.jpg',
+} as const;
 
 export const ART_ASSETS = {
   heroMoonlit: '/src/assets/images/hero_moonlit_couple_1798233085340.jpg',
@@ -24,78 +33,103 @@ export interface PhotoMemory {
   fallbackSrc: string;
   filename: string;
   caption: string;
+  whisper: string;
+  objectPosition: 'top' | 'center' | 'upper';
+  featured?: boolean;
 }
 
 export const PHOTO_MEMORIES: PhotoMemory[] = [
   {
     id: 1,
-    src: './1.jpg',
-    fallbackSrc: ART_ASSETS.galleryPier,
-    filename: '1.jpg',
-    caption: 'ذكرى جميلة',
+    src: '/assets/aistudio/9_c274b5fa.jpg',
+    fallbackSrc: ART_ASSETS.heroMoonlit,
+    filename: '9.jpg',
+    caption: 'أحلى صورة في الدنيا — إحنا سوا',
+    whisper: 'لما الدنيا كلها تهدى ويفضل بس وجودنا جنب بعض.',
+    objectPosition: 'center',
+    featured: true,
   },
   {
     id: 2,
-    src: './2.jpg',
-    fallbackSrc: ART_ASSETS.galleryCherry,
+    src: '/assets/aistudio/2_8d8588f2.jpg',
+    fallbackSrc: ART_ASSETS.galleryPier,
     filename: '2.jpg',
-    caption: 'تفصيلة غالية',
+    caption: 'نور القمر في صورتك',
+    whisper: 'الضوء اللي حواليكي مفيش أجمل منه غير ضحكتك.',
+    objectPosition: 'upper',
   },
   {
     id: 3,
-    src: './3.jpg',
-    fallbackSrc: ART_ASSETS.galleryArch,
-    filename: '3.jpg',
-    caption: 'لحظة تستاهل تفضل في القلب',
+    src: '/assets/aistudio/10_87a6fcd5.jpg',
+    fallbackSrc: ART_ASSETS.roseBridge,
+    filename: '10.jpg',
+    caption: 'إيدينا في قلب واحد للأبد',
+    whisper: 'وعد صامت بين قلبين ما يفرقهمش أي شيء.',
+    objectPosition: 'center',
+    featured: true,
   },
   {
     id: 4,
-    src: './4.jpg',
-    fallbackSrc: ART_ASSETS.galleryTea,
-    filename: '4.jpg',
-    caption: 'وجودك بيحلي كل تفصيلة',
+    src: '/assets/aistudio/1_a3865955.jpg',
+    fallbackSrc: ART_ASSETS.galleryCherry,
+    filename: '1.jpg',
+    caption: 'وردتي اللي بتنور أي مكان',
+    whisper: 'كل تفصيلة صغيرة فيكي بتخلي اليوم أجمل.',
+    objectPosition: 'upper',
   },
   {
     id: 5,
-    src: './5.jpg',
-    fallbackSrc: ART_ASSETS.heroMoonlit,
-    filename: '5.jpg',
-    caption: 'من أحلى الذكريات',
+    src: '/assets/aistudio/3_ae8b5e83.jpg',
+    fallbackSrc: ART_ASSETS.galleryArch,
+    filename: '3.jpg',
+    caption: 'الهدوء اللي قلبي بيرتاح فيه',
+    whisper: 'نظرة واحدة منك كفاية تطمن الدنيا كلها جوايا.',
+    objectPosition: 'upper',
   },
   {
     id: 6,
-    src: './6.jpg',
-    fallbackSrc: ART_ASSETS.roseBridge,
-    filename: '6.jpg',
-    caption: 'ضحكة ما تتنسيش',
+    src: '/assets/aistudio/7_8662ec4a.jpg',
+    fallbackSrc: ART_ASSETS.galleryTea,
+    filename: '7.jpg',
+    caption: 'يا أحلى فيونكة وأحن قلب',
+    whisper: 'براءة وجمال ما يتوصفوش بأي كلام.',
+    objectPosition: 'upper',
   },
   {
     id: 7,
-    src: './7.jpg',
+    src: '/assets/aistudio/6_cccb3186.jpg',
     fallbackSrc: ART_ASSETS.skyLanterns,
-    filename: '7.jpg',
-    caption: 'حلم بيتحقق سوا',
+    filename: '6.jpg',
+    caption: 'شياكة دعسوقتي وروقانها',
+    whisper: 'قمر بجد في كل طلة وكل لحظة.',
+    objectPosition: 'upper',
   },
   {
     id: 8,
-    src: './8.jpg',
+    src: '/assets/aistudio/8_05b1120c.jpg',
     fallbackSrc: ART_ASSETS.chibiEmbrace,
     filename: '8.jpg',
-    caption: 'مكانك دايمًا في قلبي',
+    caption: 'أرق ابتسامة في حياتي',
+    whisper: 'أول ما تبتسمي كل التعب بيختفي في ثانية.',
+    objectPosition: 'upper',
   },
   {
     id: 9,
-    src: './9.jpg',
+    src: '/assets/aistudio/5_8506ffd4.jpg',
     fallbackSrc: ART_ASSETS.galleryPiano,
-    filename: '9.jpg',
-    caption: 'لحن هادي يشبه وجودك',
+    filename: '5.jpg',
+    caption: 'جمالك في كل تفصيلة هادية',
+    whisper: 'الوردة لايقة عليكي كإنها مرسومة ليكي.',
+    objectPosition: 'upper',
   },
   {
     id: 10,
-    src: './10.jpg',
+    src: '/assets/aistudio/4_f2b63a25.jpg',
     fallbackSrc: ART_ASSETS.gallerySwing,
-    filename: '10.jpg',
-    caption: 'أحلى صفحة لسه بتبدأ',
+    filename: '4.jpg',
+    caption: 'ذكرى ما بتقدمش في قلبي',
+    whisper: 'كل لحظة عشناها بتفضل محفوظة جوا روحي.',
+    objectPosition: 'upper',
   },
 ];
 
@@ -105,6 +139,7 @@ export interface StoryMilestone {
   title: string;
   description: string;
   image: string;
+  objectPosition?: 'top' | 'center' | 'upper';
 }
 
 export const STORY_MILESTONES: StoryMilestone[] = [
@@ -113,28 +148,32 @@ export const STORY_MILESTONES: StoryMilestone[] = [
     tag: '24 / 03 / 2026',
     title: 'أول صفحة في الحكاية',
     description: 'اليوم اللي بدأت فيه رحلتنا سوا، وتحوّلت التفاصيل العادية لحكاية ليها معنى تاني.',
-    image: ART_ASSETS.galleryArch,
+    image: REAL_MEDIA.emanBacklit,
+    objectPosition: 'upper',
   },
   {
     id: 2,
     tag: 'محطة تانية',
     title: 'أول لحظة راحة حقيقية',
     description: 'لما بقيت أستنى كلامك وضحكتك في يومي زي ما بستنى أحلى وقت في اليوم.',
-    image: ART_ASSETS.galleryCherry,
+    image: REAL_MEDIA.emanDenimSmile,
+    objectPosition: 'upper',
   },
   {
     id: 3,
     tag: 'محطة تالتة',
-    title: 'التفاصيل الصغيرة اللي كبرت',
-    description: 'كل نظرة، كل ضحكة، وكل كلمة حلوة بينا بقت بتبني عالم كامل خاص بينا لوحدنا.',
-    image: ART_ASSETS.galleryTea,
+    title: 'لما اتجمعنا في صورة واحدة',
+    description: 'أغلى ذكرى لما ضحكتنا اتجمعت سوا وبقينا عالم كامل خاص بينا لوحدنا.',
+    image: REAL_MEDIA.coupleTogether,
+    objectPosition: 'center',
   },
   {
     id: 4,
     tag: 'والجاي أحلى',
-    title: 'صفحات لسه ما اتكتبتش',
-    description: 'دي مش مجرد ذكرى... دي بداية طريق طويل مليان نجاح وضحك وذكريات جاية بإذن الله.',
-    image: ART_ASSETS.galleryPier,
+    title: 'إيدينا في قلب واحد دايمًا',
+    description: 'دي مش مجرد ذكرى... دي بداية طريق طويل مليان حب وضحك وذكريات جاية بإذن الله.',
+    image: REAL_MEDIA.heartHands,
+    objectPosition: 'center',
   },
 ];
 

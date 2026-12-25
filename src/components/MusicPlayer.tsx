@@ -19,7 +19,7 @@ export function MusicPlayer({
 }: MusicPlayerProps) {
   return (
     <div
-      className="fixed bottom-4 left-4 z-30 flex items-center gap-2.5 rounded-full border border-[#F2C77B]/25 bg-[#1B0713]/85 px-3 py-1.5 shadow-[0_12px_32px_-8px_rgba(0,0,0,0.7)] backdrop-blur-xl sm:bottom-5 sm:left-5 sm:gap-3 sm:px-3.5 sm:py-2"
+      className="fixed bottom-4 left-4 z-30 flex items-center gap-2.5 rounded-full border border-[#F2C77B]/30 bg-[#1B0713]/88 px-3 py-1.5 shadow-[0_14px_36px_-8px_rgba(0,0,0,0.75),0_0_24px_-10px_rgba(255,79,145,0.5)] backdrop-blur-xl transition-all sm:bottom-5 sm:left-5 sm:gap-3 sm:px-3.5 sm:py-2"
       role="region"
       aria-label="التحكم في الموسيقى"
     >
@@ -27,8 +27,15 @@ export function MusicPlayer({
         type="button"
         onClick={hasError && onRetry ? onRetry : onToggle}
         aria-label={hasError ? 'إعادة محاولة تشغيل الموسيقى' : isPlaying ? 'إيقاف الموسيقى مؤقتًا' : 'تشغيل الموسيقى'}
-        className="flex h-9 w-9 min-h-[36px] min-w-[36px] items-center justify-center rounded-full border border-[#F2C77B]/40 bg-gradient-to-br from-[#FF4F91]/90 to-[#7E1645] text-[#FFF0E8] transition hover:brightness-110 active:scale-95"
+        className="relative flex h-9 w-9 min-h-[36px] min-w-[36px] items-center justify-center rounded-full border border-[#F2C77B]/45 bg-gradient-to-br from-[#FF4F91]/90 to-[#7E1645] text-[#FFF0E8] transition hover:brightness-110 active:scale-95"
       >
+        {isPlaying && !hasError && (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-1 rounded-full border border-[#FF9CBD]/45"
+            style={{ animation: 'heart-breathe 2.2s ease-in-out infinite' }}
+          />
+        )}
         {hasError ? (
           <RotateCw className="h-4 w-4" />
         ) : isPlaying ? (
@@ -56,9 +63,14 @@ export function MusicPlayer({
         ))}
       </div>
 
-      <span className="hidden text-xs text-[#FFF0E8]/85 whitespace-nowrap sm:inline">
-        {hasError ? 'ضعي M.mp3 · إعادة المحاولة' : isPlaying ? 'موسيقى الخلفية' : 'اضغطي للتشغيل'}
-      </span>
+      <div className="hidden flex-col leading-tight sm:flex">
+        <span className="text-[11px] font-medium text-[#FFF0E8]/92 whitespace-nowrap">
+          {hasError ? 'إعادة تشغيل الأغنية' : isPlaying ? 'أول مرة في حياتي' : 'أغنيتنا الخاصة'}
+        </span>
+        <span className="text-[10px] text-[#F2C77B]/78 whitespace-nowrap">
+          {hasError ? 'اضغطي للمحاولة مجددًا' : isPlaying ? 'تعمل الآن ليوسف وإيمان' : 'اضغطي للتشغيل'}
+        </span>
+      </div>
 
       <div className="flex items-center gap-1.5">
         <button

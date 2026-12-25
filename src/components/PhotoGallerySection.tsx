@@ -3,6 +3,7 @@ import {
   ChevronLeft,
   ChevronRight,
   GalleryHorizontalEnd,
+  Heart,
   LayoutGrid,
   Maximize2,
   Minus,
@@ -13,14 +14,21 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import { PHOTO_MEMORIES } from '../data/content';
+import { PHOTO_MEMORIES, REAL_MEDIA, type PhotoMemory } from '../data/content';
 import { playSparkleNote } from '../utils/soundFx';
 import { ChibiCouple } from './ChibiCouple';
-import { RoseDivider } from './RomanticSvgs';
+import { CornerFlourish, RoseDivider } from './RomanticSvgs';
 
 type GalleryMode = 'coverflow' | 'polaroid' | 'grid';
 
-const POLAROID_TILTS = [-4, 3, -2, 4, -3, 2, -4, 3, -2, 3];
+const POLAROID_TILTS = [-3.5, 2.8, -2, 3.6, -2.8, 2.2, -3.5, 2.6, -2.2, 3];
+const LIKES_KEY = 'eman_gallery_likes_v1';
+
+function getObjectPosClass(pos: PhotoMemory['objectPosition']) {
+  if (pos === 'upper') return 'object-[50%_22%]';
+  if (pos === 'top') return 'object-top';
+  return 'object-center';
+}
 
 export function PhotoGallerySection() {
   const [mode, setMode] = useState<GalleryMode>('coverflow');
@@ -29,19 +37,51 @@ export function PhotoGallerySection() {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [zoom, setZoom] = useState(1);
   const [isAutoPlaying, setIsAutoPlaying] = useState(false);
+  const [likedIds, setLikedIds] = useState<number[]>(() => {
+    try {
+      const saved = window.localStorage.getItem(LIKES_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) return parsed;
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return [1, 3];
+  });
 
   const dragStartXRef = useRef<number | null>(null);
   const total = PHOTO_MEMORIES.length;
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(LIKES_KEY, JSON.stringify(likedIds));
+    } catch {
+      // ignore storage errors
+    }
+  }, [likedIds]);
+
+  const toggleLike = (id: number, e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    playSparkleNote();
+    setLikedIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
 
   const useFallback = (filename: string) => {
     setFallbackActive((prev) => (prev[filename] ? prev : { ...prev, [filename]: true }));
   };
 
-  const getDisplaySrc = (photo: (typeof PHOTO_MEMORIES)[number]) =>
+  const getDisplaySrc = (photo: PhotoMemory) =>
     fallbackActive[photo.filename] ? photo.fallbackSrc : photo.src;
 
-  const goNext = () => setActiveIndex((prev) => (prev + 1) % total);
-  const goPrev = () => setActiveIndex((prev) => (prev - 1 + total) % total);
+  const goNext = () => {
+    setActiveIndex((prev) => (prev + 1) % total);
+  };
+  const goPrev = () => {
+    setActiveIndex((prev) => (prev - 1 + total) % total);
+  };
 
   const openLightboxAt = (idx: number) => {
     setActiveIndex(idx);
@@ -54,7 +94,7 @@ export function PhotoGallerySection() {
     if (!isAutoPlaying || lightboxOpen || mode !== 'coverflow') return;
     const id = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % total);
-    }, 3400);
+    }, 3600);
     return () => window.clearInterval(id);
   }, [isAutoPlaying, lightboxOpen, mode, total]);
 
@@ -89,6 +129,7 @@ export function PhotoGallerySection() {
 
   const activePhoto = PHOTO_MEMORIES[activeIndex];
   const activeDisplaySrc = getDisplaySrc(activePhoto);
+  const isActiveLiked = likedIds.includes(activePhoto.id);
 
   const getOffset = (idx: number) => {
     let diff = idx - activeIndex;
@@ -109,7 +150,7 @@ export function PhotoGallerySection() {
       className="reveal-section relative scroll-mt-24 px-4 py-20 sm:px-6 sm:py-28"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="mb-8 text-center">
+        <div className="mb-10 text-center">
           <p className="text-xs tracking-wide text-[#F2C77B]/90">٠٢ · معرض الذكريات</p>
           <h2
             className="text-gold-shimmer font-display mt-2 text-3xl font-bold sm:text-5xl"
@@ -118,15 +159,71 @@ export function PhotoGallerySection() {
             عشر لحظات في القلب
           </h2>
           <RoseDivider />
-          <p className="mx-auto mt-3 max-w-lg text-sm text-[#FFF0E8]/78 sm:text-base">
-            اختاري طريقة العرض اللي تعجبك — الصور من 1.jpg لـ 10.jpg ولو أي صورة لسه مش مضافة بيظهر بدلها مشهد رومانسي جميل تلقائيًا.
+          <p className="mx-auto mt-3 max-w-xl font-display text-lg text-[#FFF0E8]/90 sm:text-xl">
+            «بعض اللحظات لا تُنسى.. لأنها تسكن القلب»
           </p>
+          <p className="mx-auto mt-2 max-w-lg text-xs text-[#F2C77B]/80 sm:text-sm">
+            صورنا الحقيقية معًا بكل تفاصيلها — اختاري طريقة العرض اللي تعجبك واضغطي على أي صورة تشوفيها بملء الشاشة.
+          </p>
+        </div>
 
-          {/* Luxury Mode Switcher */}
+        {/* Featured Golden Couple & Heart-Hands Spotlight */}
+        <div className="glass-panel relative mx-auto mb-12 max-w-4xl overflow-hidden rounded-3xl border border-[#F2C77B]/35 p-4 sm:p-6">
+          <CornerFlourish className="pointer-events-none absolute right-2 top-2 h-8 w-8" />
+          <CornerFlourish className="pointer-events-none absolute left-2 top-2 h-8 w-8 -scale-x-100" />
+          <div className="grid grid-cols-1 items-center gap-4 sm:grid-cols-2 sm:gap-5">
+            <button
+              type="button"
+              onClick={() => openLightboxAt(0)}
+              className="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[#F2C77B]/45 bg-[#180511] text-right shadow-[0_18px_40px_-14px_rgba(0,0,0,0.85)]"
+            >
+              <img
+                src={REAL_MEDIA.coupleTogether}
+                alt="يوسف وإيمان معًا"
+                className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#10050D]/90 via-transparent to-transparent" />
+              <div className="absolute bottom-3 right-4 left-4 flex items-end justify-between">
+                <div>
+                  <span className="text-[11px] font-medium text-[#F2C77B]">أغلى صورة</span>
+                  <p className="font-display text-lg font-bold text-[#FFF0E8]">
+                    إحنا سوا — يوسف وإيمان
+                  </p>
+                </div>
+                <Heart className="h-5 w-5 fill-[#FF4F91] text-[#FF4F91] drop-shadow-[0_0_10px_rgba(255,79,145,0.8)]" />
+              </div>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => openLightboxAt(2)}
+              className="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[#F2C77B]/45 bg-[#180511] text-right shadow-[0_18px_40px_-14px_rgba(0,0,0,0.85)]"
+            >
+              <img
+                src={REAL_MEDIA.heartHands}
+                alt="قلب بإيدينا"
+                className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#10050D]/90 via-transparent to-transparent" />
+              <div className="absolute bottom-3 right-4 left-4 flex items-end justify-between">
+                <div>
+                  <span className="text-[11px] font-medium text-[#F2C77B]">وعد بينا</span>
+                  <p className="font-display text-lg font-bold text-[#FFF0E8]">
+                    إيدينا في قلب واحد للأبد
+                  </p>
+                </div>
+                <Heart className="h-5 w-5 fill-[#F2C77B] text-[#F2C77B] drop-shadow-[0_0_10px_rgba(242,199,123,0.7)]" />
+              </div>
+            </button>
+          </div>
+        </div>
+
+        {/* Luxury Mode Switcher */}
+        <div className="mb-8 flex flex-wrap items-center justify-center gap-3">
           <div
             role="tablist"
             aria-label="طريقة عرض الصور"
-            className="mx-auto mt-7 inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-[#F2C77B]/25 bg-[#1B0714]/80 p-1.5 backdrop-blur-md"
+            className="inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-[#F2C77B]/25 bg-[#1B0714]/82 p-1.5 backdrop-blur-md"
           >
             {modes.map(({ key, label, Icon }) => {
               const active = mode === key;
@@ -152,13 +249,18 @@ export function PhotoGallerySection() {
               );
             })}
           </div>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FF4F91]/30 bg-[#2A0A1D]/70 px-3.5 py-2 text-xs text-[#FF9CBD]">
+            <Heart className="h-3.5 w-3.5 fill-[#FF4F91] text-[#FF4F91]" />
+            <span className="tabular-nums">{likedIds.length}</span>
+            <span>مفضلة</span>
+          </span>
         </div>
 
         {/* MODE 1: 3D Coverflow Carousel */}
         {mode === 'coverflow' && (
           <div style={{ animation: 'reveal-up 420ms cubic-bezier(0.16, 1, 0.3, 1)' }}>
             <div
-              className="perspective-1600 relative mx-auto flex h-[390px] w-full max-w-5xl touch-pan-y select-none items-center justify-center overflow-hidden sm:h-[460px]"
+              className="perspective-1600 relative mx-auto flex h-[395px] w-full max-w-5xl touch-pan-y select-none items-center justify-center overflow-hidden sm:h-[470px]"
               onPointerDown={handlePointerDown}
               onPointerUp={handlePointerUp}
             >
@@ -172,8 +274,9 @@ export function PhotoGallerySection() {
                 const translateZ = isCenter ? 68 : absOffset === 1 ? -95 : -200;
                 const rotateY = offset * -22;
                 const scale = isCenter ? 1 : absOffset === 1 ? 0.78 : 0.62;
-                const opacity = isCenter ? 1 : absOffset === 1 ? 0.54 : 0.22;
+                const opacity = isCenter ? 1 : absOffset === 1 ? 0.56 : 0.22;
                 const src = getDisplaySrc(photo);
+                const liked = likedIds.includes(photo.id);
 
                 return (
                   <div
@@ -188,14 +291,14 @@ export function PhotoGallerySection() {
                         else setActiveIndex(idx);
                       }
                     }}
-                    aria-label={`${photo.caption} — ${photo.filename}`}
-                    className="group absolute aspect-[4/5] w-[252px] overflow-hidden rounded-3xl border bg-[#1B0714] transition-all duration-500 ease-out sm:w-[310px]"
+                    aria-label={photo.caption}
+                    className="group absolute aspect-[4/5] w-[256px] overflow-hidden rounded-3xl border bg-[#1B0714] transition-all duration-500 ease-out sm:w-[316px]"
                     style={{
                       transform: `translate3d(${translateX}px, 0, ${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`,
                       opacity,
                       zIndex: 30 - absOffset * 10,
                       borderColor: isCenter
-                        ? 'rgba(242, 199, 123, 0.78)'
+                        ? 'rgba(242, 199, 123, 0.82)'
                         : 'rgba(255, 156, 189, 0.22)',
                       boxShadow: isCenter
                         ? '0 32px 74px -16px rgba(0,0,0,0.88), 0 0 46px -8px rgba(255,79,145,0.48)'
@@ -208,40 +311,56 @@ export function PhotoGallerySection() {
                       loading={isCenter ? 'eager' : 'lazy'}
                       decoding="async"
                       onError={() => useFallback(photo.filename)}
-                      className="h-full w-full object-cover"
+                      className={`h-full w-full object-cover ${getObjectPosClass(photo.objectPosition)}`}
                       style={
                         isCenter
-                          ? { animation: 'ken-burns-soft 14s ease-in-out infinite' }
+                          ? { animation: 'ken-burns-soft 16s ease-in-out infinite' }
                           : undefined
                       }
                       draggable={false}
                     />
-                    <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#10050D]/92 via-[#10050D]/44 to-transparent p-5 pt-14 text-right">
-                      <p className="font-display text-xl text-[#FFF0E8]">{photo.caption}</p>
-                      <p className="mt-0.5 text-[11px] text-[#F2C77B]/85" dir="ltr">
-                        {photo.filename}
-                        {fallbackActive[photo.filename] ? ' · مشهد فني' : ''}
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#10050D]/95 via-[#10050D]/48 to-transparent p-5 pt-16 text-right">
+                      <p className="font-display text-xl font-bold text-[#FFF0E8]">
+                        {photo.caption}
                       </p>
+                      <p className="mt-0.5 text-xs text-[#FFF0E8]/78">{photo.whisper}</p>
                     </div>
                     {isCenter && (
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute left-3 top-3 flex h-9 w-9 items-center justify-center rounded-full border border-[#F2C77B]/50 bg-[#10050D]/65 text-[#F2C77B] opacity-0 backdrop-blur-md transition group-hover:opacity-100"
-                      >
-                        <Maximize2 className="h-4 w-4" />
-                      </span>
+                      <>
+                        <button
+                          type="button"
+                          onClick={(e) => toggleLike(photo.id, e)}
+                          aria-label={liked ? 'إزالة من المفضلة' : 'إضافة للمفضلة'}
+                          className={`absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full border backdrop-blur-md transition active:scale-90 ${
+                            liked
+                              ? 'border-[#FF4F91]/80 bg-[#FF4F91]/25 text-[#FF4F91]'
+                              : 'border-[#F2C77B]/45 bg-[#10050D]/60 text-[#FFF0E8]/85 hover:border-[#FF9CBD]'
+                          }`}
+                        >
+                          <Heart className={`h-4 w-4 ${liked ? 'fill-[#FF4F91]' : ''}`} />
+                        </button>
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute left-3 top-3 flex h-9 w-9 items-center justify-center rounded-full border border-[#F2C77B]/50 bg-[#10050D]/65 text-[#F2C77B] opacity-0 backdrop-blur-md transition group-hover:opacity-100"
+                        >
+                          <Maximize2 className="h-4 w-4" />
+                        </span>
+                      </>
                     )}
                   </div>
                 );
               })}
             </div>
 
-            {/* Active Caption + Carousel Controls */}
+            {/* Active Caption + Controls */}
             <div className="mt-5 flex flex-col items-center gap-5">
               <div className="text-center">
-                <p className="font-display text-2xl text-[#FFF0E8]">{activePhoto.caption}</p>
+                <p className="font-display text-2xl font-bold text-[#FFF0E8]">
+                  {activePhoto.caption}
+                </p>
+                <p className="mt-1 text-sm text-[#FF9CBD]/90">{activePhoto.whisper}</p>
                 <p className="mt-1 text-xs tabular-nums text-[#F2C77B]/80" dir="ltr">
-                  {activePhoto.id} / {total} · {activePhoto.filename}
+                  {activePhoto.id} / {total}
                 </p>
               </div>
 
@@ -255,23 +374,33 @@ export function PhotoGallerySection() {
                   <ChevronRight className="h-5 w-5" />
                 </button>
 
-                <div className="flex items-center gap-1.5" role="tablist" aria-label="اختر صورة">
-                  {PHOTO_MEMORIES.map((p, idx) => (
-                    <button
-                      key={p.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={idx === activeIndex}
-                      aria-label={`عرض ${p.filename}`}
-                      onClick={() => setActiveIndex(idx)}
-                      className={`h-2.5 rounded-full transition-all duration-300 ${
-                        idx === activeIndex
-                          ? 'w-7 bg-gradient-to-r from-[#FF4F91] to-[#F2C77B]'
-                          : 'w-2 bg-[#FFF0E8]/28 hover:bg-[#FF9CBD]/65'
-                      }`}
-                    />
-                  ))}
-                </div>
+                <button
+                  type="button"
+                  onClick={() => toggleLike(activePhoto.id)}
+                  className={`inline-flex min-h-[42px] items-center gap-1.5 rounded-full border px-4 text-xs font-medium transition active:scale-95 ${
+                    isActiveLiked
+                      ? 'border-[#FF4F91]/75 bg-[#FF4F91]/20 text-[#FFD4E5]'
+                      : 'border-[#F2C77B]/35 bg-[#2A0A1D]/75 text-[#FFF0E8]/85 hover:border-[#FF9CBD]'
+                  }`}
+                >
+                  <Heart
+                    className={`h-4 w-4 ${isActiveLiked ? 'fill-[#FF4F91] text-[#FF4F91]' : 'text-[#FF9CBD]'}`}
+                  />
+                  <span>{isActiveLiked ? 'في قلبي' : 'أعجبتني'}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setIsAutoPlaying((p) => !p)}
+                  className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-[#F2C77B]/35 bg-[#2A0A1E]/75 px-4 py-1.5 text-xs font-medium text-[#F2C77B] transition hover:border-[#F2C77B] hover:bg-[#3F102C]"
+                >
+                  {isAutoPlaying ? (
+                    <Pause className="h-3.5 w-3.5" />
+                  ) : (
+                    <Play className="h-3.5 w-3.5" />
+                  )}
+                  <span>{isAutoPlaying ? 'إيقاف العرض' : 'عرض تلقائي'}</span>
+                </button>
 
                 <button
                   type="button"
@@ -283,28 +412,43 @@ export function PhotoGallerySection() {
                 </button>
               </div>
 
-              <div className="flex flex-wrap items-center justify-center gap-4">
-                <button
-                  type="button"
-                  onClick={() => setIsAutoPlaying((p) => !p)}
-                  className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-[#F2C77B]/35 bg-[#2A0A1E]/75 px-4 py-1.5 text-xs font-medium text-[#F2C77B] transition hover:border-[#F2C77B] hover:bg-[#3F102C]"
-                >
-                  {isAutoPlaying ? (
-                    <Pause className="h-3.5 w-3.5" />
-                  ) : (
-                    <Play className="h-3.5 w-3.5" />
-                  )}
-                  <span>{isAutoPlaying ? 'إيقاف العرض التلقائي' : 'عرض تلقائي'}</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => openLightboxAt(activeIndex)}
-                  className="text-xs font-medium text-[#FF9CBD] underline decoration-[#FF9CBD]/40 underline-offset-4 transition hover:text-[#FFF0E8]"
-                >
-                  فتح الصورة بملء الشاشة
-                </button>
+              {/* Thumbnail Memory Strip */}
+              <div className="mx-auto flex w-full max-w-3xl items-center justify-start gap-2 overflow-x-auto px-2 pb-2 sm:justify-center">
+                {PHOTO_MEMORIES.map((p, idx) => {
+                  const selected = idx === activeIndex;
+                  return (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => {
+                        setActiveIndex(idx);
+                        playSparkleNote();
+                      }}
+                      aria-label={`اختر ${p.caption}`}
+                      className={`relative h-14 w-12 shrink-0 overflow-hidden rounded-xl border transition-all duration-300 sm:h-16 sm:w-14 ${
+                        selected
+                          ? 'scale-105 border-[#F2C77B] shadow-[0_0_16px_rgba(242,199,123,0.6)]'
+                          : 'border-[#F2C77B]/20 opacity-55 hover:opacity-95'
+                      }`}
+                    >
+                      <img
+                        src={getDisplaySrc(p)}
+                        alt=""
+                        loading="lazy"
+                        className={`h-full w-full object-cover ${getObjectPosClass(p.objectPosition)}`}
+                      />
+                    </button>
+                  );
+                })}
               </div>
+
+              <button
+                type="button"
+                onClick={() => openLightboxAt(activeIndex)}
+                className="text-xs font-medium text-[#FF9CBD] underline decoration-[#FF9CBD]/40 underline-offset-4 transition hover:text-[#FFF0E8]"
+              >
+                فتح الصورة بملء الشاشة
+              </button>
             </div>
           </div>
         )}
@@ -317,15 +461,31 @@ export function PhotoGallerySection() {
           >
             {PHOTO_MEMORIES.map((photo, idx) => {
               const tilt = POLAROID_TILTS[idx % POLAROID_TILTS.length];
+              const liked = likedIds.includes(photo.id);
               return (
-                <button
+                <div
                   key={photo.id}
-                  type="button"
                   onClick={() => openLightboxAt(idx)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      openLightboxAt(idx);
+                    }
+                  }}
                   aria-label={`عرض ${photo.caption}`}
-                  className="polaroid-card group mx-auto w-full max-w-[240px] rounded-xl p-3 pb-5 text-center transition-all duration-300 ease-out hover:z-20 hover:-translate-y-2 hover:rotate-0 hover:scale-105 focus-visible:ring-2 focus-visible:ring-[#F2C77B]"
+                  className="polaroid-card group relative mx-auto w-full max-w-[244px] cursor-pointer rounded-xl p-3 pb-5 text-center transition-all duration-300 ease-out hover:z-20 hover:-translate-y-2 hover:rotate-0 hover:scale-105 focus-visible:ring-2 focus-visible:ring-[#F2C77B]"
                   style={{ transform: `rotate(${tilt}deg)` }}
                 >
+                  <button
+                    type="button"
+                    onClick={(e) => toggleLike(photo.id, e)}
+                    aria-label={liked ? 'إزالة من المفضلة' : 'إضافة للمفضلة'}
+                    className="absolute right-4 top-4 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white/85 text-[#8C184A] shadow transition hover:scale-110"
+                  >
+                    <Heart className={`h-4 w-4 ${liked ? 'fill-[#FF4F91] text-[#FF4F91]' : ''}`} />
+                  </button>
                   <div className="relative aspect-[4/5] w-full overflow-hidden rounded-md bg-[#1B0714]">
                     <img
                       src={getDisplaySrc(photo)}
@@ -333,16 +493,14 @@ export function PhotoGallerySection() {
                       loading="lazy"
                       decoding="async"
                       onError={() => useFallback(photo.filename)}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 ${getObjectPosClass(photo.objectPosition)}`}
                     />
                   </div>
-                  <p className="mt-3 font-display text-lg font-bold text-[#3D0D25]">
+                  <p className="mt-3 font-display text-base font-bold text-[#3D0D25]">
                     {photo.caption}
                   </p>
-                  <p className="mt-0.5 text-[10px] tabular-nums text-[#8A4A64]" dir="ltr">
-                    {photo.filename}
-                  </p>
-                </button>
+                  <p className="mt-0.5 text-[10px] text-[#7D405A]">{photo.whisper}</p>
+                </div>
               );
             })}
           </div>
@@ -355,16 +513,24 @@ export function PhotoGallerySection() {
             style={{ animation: 'reveal-up 460ms cubic-bezier(0.16, 1, 0.3, 1)' }}
           >
             {PHOTO_MEMORIES.map((photo, idx) => {
-              const isFeatured = idx === 0 || idx === 5;
+              const isFeatured = Boolean(photo.featured);
+              const liked = likedIds.includes(photo.id);
               return (
-                <button
+                <div
                   key={photo.id}
-                  type="button"
                   onClick={() => openLightboxAt(idx)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      openLightboxAt(idx);
+                    }
+                  }}
                   aria-label={`عرض ${photo.caption}`}
-                  className={`group relative overflow-hidden rounded-3xl border border-[#F2C77B]/25 bg-[#1B0714] text-right shadow-[0_20px_48px_-16px_rgba(0,0,0,0.8)] transition duration-300 hover:-translate-y-1 hover:border-[#F2C77B]/75 ${
+                  className={`group relative cursor-pointer overflow-hidden rounded-3xl border border-[#F2C77B]/28 bg-[#1B0714] text-right shadow-[0_20px_48px_-16px_rgba(0,0,0,0.8)] transition duration-300 hover:-translate-y-1 hover:border-[#F2C77B]/80 ${
                     isFeatured
-                      ? 'col-span-2 aspect-[16/10] sm:col-span-2 sm:aspect-[16/9] lg:aspect-[16/10]'
+                      ? 'col-span-2 aspect-[4/3] sm:aspect-[16/10]'
                       : 'aspect-[4/5]'
                   }`}
                 >
@@ -374,17 +540,25 @@ export function PhotoGallerySection() {
                     loading="lazy"
                     decoding="async"
                     onError={() => useFallback(photo.filename)}
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${getObjectPosClass(photo.objectPosition)}`}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#10050D]/92 via-[#10050D]/20 to-transparent p-4 flex flex-col justify-end sm:p-5">
-                    <span className="text-[11px] tabular-nums text-[#F2C77B]/85" dir="ltr">
-                      {photo.filename}
-                    </span>
+                  <button
+                    type="button"
+                    onClick={(e) => toggleLike(photo.id, e)}
+                    aria-label={liked ? 'إزالة من المفضلة' : 'إضافة للمفضلة'}
+                    className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-[#F2C77B]/35 bg-[#10050D]/60 text-[#FFF0E8] backdrop-blur-md transition hover:scale-110"
+                  >
+                    <Heart className={`h-4 w-4 ${liked ? 'fill-[#FF4F91] text-[#FF4F91]' : ''}`} />
+                  </button>
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#10050D]/95 via-[#10050D]/35 to-transparent p-4 pt-12 sm:p-5">
                     <p className="font-display text-lg font-bold text-[#FFF0E8] sm:text-xl">
                       {photo.caption}
                     </p>
+                    <p className="mt-0.5 hidden text-xs text-[#FFF0E8]/75 sm:block">
+                      {photo.whisper}
+                    </p>
                   </div>
-                </button>
+                </div>
               );
             })}
           </div>
@@ -416,21 +590,31 @@ export function PhotoGallerySection() {
           <div className="relative z-10 flex w-full max-w-5xl items-center justify-between gap-4">
             <div className="text-right">
               <p className="font-display text-xl text-[#FFF0E8]">{activePhoto.caption}</p>
-              <p className="text-xs tabular-nums text-[#F2C77B]/85" dir="ltr">
-                {activePhoto.id} / {total} · {activePhoto.filename}
-              </p>
+              <p className="text-xs text-[#FF9CBD]/90">{activePhoto.whisper}</p>
             </div>
-            <button
-              type="button"
-              onClick={() => {
-                setLightboxOpen(false);
-                setZoom(1);
-              }}
-              className="flex min-h-[42px] items-center gap-2 rounded-full border border-[#F2C77B]/45 bg-[#2A0A1D]/85 px-4 text-xs font-medium text-[#FFF0E8] backdrop-blur-md transition hover:bg-[#42102C]"
-            >
-              <X className="h-4 w-4 text-[#F2C77B]" />
-              <span>العودة للمعرض</span>
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => toggleLike(activePhoto.id)}
+                aria-label="إضافة للمفضلة"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#F2C77B]/40 bg-[#2A0A1D]/85 backdrop-blur-md transition hover:border-[#FF9CBD]"
+              >
+                <Heart
+                  className={`h-4 w-4 ${isActiveLiked ? 'fill-[#FF4F91] text-[#FF4F91]' : 'text-[#FFF0E8]'}`}
+                />
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setLightboxOpen(false);
+                  setZoom(1);
+                }}
+                className="flex min-h-[42px] items-center gap-2 rounded-full border border-[#F2C77B]/45 bg-[#2A0A1D]/85 px-4 text-xs font-medium text-[#FFF0E8] backdrop-blur-md transition hover:bg-[#42102C]"
+              >
+                <X className="h-4 w-4 text-[#F2C77B]" />
+                <span>العودة</span>
+              </button>
+            </div>
           </div>
 
           {/* Image viewport */}

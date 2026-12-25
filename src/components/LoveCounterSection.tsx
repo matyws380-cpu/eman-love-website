@@ -117,7 +117,13 @@ export function LoveCounterSection() {
                         alt={ms.title}
                         loading="lazy"
                         decoding="async"
-                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${
+                          ms.objectPosition === 'upper'
+                            ? 'object-[50%_22%]'
+                            : ms.objectPosition === 'top'
+                              ? 'object-top'
+                              : 'object-center'
+                        }`}
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#180612] via-[#180612]/25 to-transparent" />
                       <span className="absolute bottom-3 right-4 text-xs font-medium text-[#F2C77B]">

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronDown, Flower2, Lock } from 'lucide-react';
-import { ART_ASSETS, AUDIO_SRC, HERO_WELCOME_TEXT } from './data/content';
+import { ART_ASSETS, AUDIO_SRC, HERO_WELCOME_TEXT, REAL_MEDIA } from './data/content';
 import { AtmosphereCanvas } from './components/AtmosphereCanvas';
 import { FloatingPetals, LadybugEmblem, RosePetalStorm, RoseSvg } from './components/RomanticSvgs';
 import { playGiftBurstChime } from './utils/soundFx';
@@ -26,6 +26,7 @@ import { DreamJourneySection } from './components/DreamJourneySection';
 import { VisualStoriesSection } from './components/VisualStoriesSection';
 import { WorldPartiesSection } from './components/WorldPartiesSection';
 import { LoveGardenSection } from './components/LoveGardenSection';
+import { LoveCertificateSection } from './components/LoveCertificateSection';
 import { useWorldProgress } from './hooks/useWorldProgress';
 
 const NAV_LINKS: Array<{ id: string; label: string; theme: Exclude<TransitionTheme, null> }> = [
@@ -56,6 +57,7 @@ const CHAPTER_RAIL = [
   { id: 'letter', label: '٠٦ · الرسائل' },
   { id: 'lovemeter', label: '٠٧ · مقياس الحب' },
   { id: 'surprise', label: '٠٨ · الهدية' },
+  { id: 'certificate', label: 'شهادة الحب' },
   { id: 'finale', label: '٠٩ · الخاتمة' },
 ];
 
@@ -241,6 +243,7 @@ export function App() {
         letter: 'letter',
         lovemeter: 'lovemeter',
         surprise: 'surprise',
+        certificate: 'finale',
         finale: 'finale',
       };
       navigateWithTransition(id, themeMap[id] ?? 'story');
@@ -505,17 +508,46 @@ export function App() {
                   </button>
                 </div>
 
-                {/* Blended adorable chibi couple showcase */}
+                {/* Luminous real photo medallion showcasing Eman & Yousef together */}
                 <div
-                  className="mt-8"
+                  className="mt-8 flex items-center justify-center gap-4 sm:gap-6"
                   style={{ animation: 'reveal-up 980ms cubic-bezier(0.16, 1, 0.3, 1) 580ms both' }}
                 >
-                  <IllustratedChibi
-                    src={ART_ASSETS.chibiEmbrace}
-                    alt="رسم أنمي لطيف ليوسف وإيمان"
-                    fallbackScene="roses"
-                    className="w-52 sm:w-64"
-                  />
+                  <div className="relative flex items-center justify-center">
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -inset-4 rounded-full bg-gradient-to-tr from-[#FF4F91]/35 via-[#F2C77B]/20 to-transparent blur-2xl"
+                    />
+                    <div className="relative h-36 w-36 overflow-hidden rounded-full border-2 border-[#F2C77B]/85 bg-[#1B0714] shadow-[0_24px_60px_-14px_rgba(0,0,0,0.88),0_0_38px_-6px_rgba(255,79,145,0.5)] sm:h-44 sm:w-44">
+                      <img
+                        src={REAL_MEDIA.coupleTogether}
+                        alt="يوسف وإيمان معًا"
+                        className="h-full w-full object-cover object-center"
+                      />
+                    </div>
+                    <div className="absolute -bottom-2 -right-3 h-16 w-16 overflow-hidden rounded-full border-2 border-[#F2C77B] bg-[#1B0714] shadow-xl sm:h-20 sm:w-20">
+                      <img
+                        src={REAL_MEDIA.emanBacklit}
+                        alt="إيمان"
+                        className="h-full w-full object-cover object-[50%_22%]"
+                      />
+                    </div>
+                    <div className="absolute -bottom-2 -left-3 h-14 w-14 overflow-hidden rounded-full border-2 border-[#FF9CBD]/90 bg-[#1B0714] shadow-xl sm:h-16 sm:w-16">
+                      <img
+                        src={REAL_MEDIA.heartHands}
+                        alt="قلب بإيدينا"
+                        className="h-full w-full object-cover object-center"
+                      />
+                    </div>
+                  </div>
+                  <div className="hidden sm:block">
+                    <IllustratedChibi
+                      src={ART_ASSETS.chibiEmbrace}
+                      alt="رسم أنمي لطيف ليوسف وإيمان"
+                      fallbackScene="roses"
+                      className="w-40 md:w-44"
+                    />
+                  </div>
                 </div>
 
                 {/* Quiet scroll cue */}
@@ -589,6 +621,9 @@ export function App() {
 
             {/* 08 · Interactive Gift Box, Vouchers & Enchanted Sky Lanterns */}
             <SurpriseGiftSection onGiftBurst={triggerBurst} />
+
+            {/* Official Golden Downloadable Love Certificate */}
+            <LoveCertificateSection onCelebrate={triggerRoseStorm} />
 
             {/* 09 · Cinematic Starry Constellation Finale */}
             <FinaleSection

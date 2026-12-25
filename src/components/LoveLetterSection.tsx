@@ -3,7 +3,7 @@ import { FastForward, Pause, Play, RotateCcw, X } from 'lucide-react';
 import { ART_ASSETS, LOVE_LETTERS } from '../data/content';
 import { playSealBreakChime, playSparkleNote } from '../utils/soundFx';
 import { IllustratedChibi } from './ChibiCouple';
-import { RoseDivider } from './RomanticSvgs';
+import { CornerFlourish, RoseDivider } from './RomanticSvgs';
 
 type EnvelopeStage = 'closed' | 'breaking' | 'opening' | 'reading';
 
@@ -389,6 +389,10 @@ export function LoveLetterSection() {
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-3 rounded-xl border border-[#C9964D]/35 sm:inset-4"
               />
+              <CornerFlourish className="pointer-events-none absolute right-2 top-2 h-8 w-8 opacity-75 sm:right-3 sm:top-3" />
+              <CornerFlourish className="pointer-events-none absolute left-2 top-2 h-8 w-8 -scale-x-100 opacity-75 sm:left-3 sm:top-3" />
+              <CornerFlourish className="pointer-events-none absolute bottom-2 right-2 h-8 w-8 -scale-y-100 opacity-75 sm:bottom-3 sm:right-3" />
+              <CornerFlourish className="pointer-events-none absolute bottom-2 left-2 h-8 w-8 -scale-x-100 -scale-y-100 opacity-75 sm:bottom-3 sm:left-3" />
 
               {/* Subtle rose petal shower when letter completes */}
               {isFinished && (

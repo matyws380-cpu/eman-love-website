@@ -95,6 +95,30 @@ export function RoseDivider() {
   );
 }
 
+export function CornerFlourish({ className = 'h-8 w-8' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 40 40" fill="none" className={className} aria-hidden="true">
+      <path
+        d="M3 37V14C3 7.9 7.9 3 14 3H37"
+        stroke="#F2C77B"
+        strokeWidth="1.2"
+        strokeOpacity="0.62"
+        strokeLinecap="round"
+      />
+      <path
+        d="M7 29V15C7 10.6 10.6 7 15 7H29"
+        stroke="#FF9CBD"
+        strokeWidth="0.9"
+        strokeOpacity="0.45"
+        strokeLinecap="round"
+      />
+      <circle cx="8" cy="8" r="2.2" fill="#F2C77B" fillOpacity="0.82" />
+      <circle cx="15.5" cy="7" r="1.2" fill="#FF4F91" fillOpacity="0.8" />
+      <circle cx="7" cy="15.5" r="1.2" fill="#FF4F91" fillOpacity="0.8" />
+    </svg>
+  );
+}
+
 export function ReasonMotifSvg({ motif }: { motif: ReasonCard['motif'] | 'moon' }) {
   const stroke = '#F2C77B';
   const accent = '#FF4F91';
