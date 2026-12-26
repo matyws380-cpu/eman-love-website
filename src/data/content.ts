@@ -1,30 +1,32 @@
 export const START_DATE = new Date(2026, 2, 24, 0, 0, 0); // 24 مارس 2026
 export const PASSCODE = '24032026';
 
-export const AUDIO_SRC = '/assets/aistudio/M_cbe797da.mp3';
+const BASE_URL = import.meta.env.BASE_URL;
+
+export const AUDIO_SRC = `${BASE_URL}assets/aistudio/M_cbe797da.mp3`;
 
 export const REAL_MEDIA = {
-  emanBacklit: '/assets/aistudio/2_8d8588f2.jpg',
-  coupleTogether: '/assets/aistudio/9_c274b5fa.jpg',
-  heartHands: '/assets/aistudio/10_87a6fcd5.jpg',
-  emanRedFlower: '/assets/aistudio/1_a3865955.jpg',
-  emanDenimSmile: '/assets/aistudio/3_ae8b5e83.jpg',
-  emanPinkBows: '/assets/aistudio/7_8662ec4a.jpg',
+  emanBacklit: `${BASE_URL}assets/aistudio/2_8d8588f2.jpg`,
+  coupleTogether: `${BASE_URL}assets/aistudio/9_c274b5fa.jpg`,
+  heartHands: `${BASE_URL}assets/aistudio/10_87a6fcd5.jpg`,
+  emanRedFlower: `${BASE_URL}assets/aistudio/1_a3865955.jpg`,
+  emanDenimSmile: `${BASE_URL}assets/aistudio/3_ae8b5e83.jpg`,
+  emanPinkBows: `${BASE_URL}assets/aistudio/7_8662ec4a.jpg`,
 } as const;
 
 export const ART_ASSETS = {
-  heroMoonlit: '/src/assets/images/hero_moonlit_couple_1798233085340.jpg',
-  chibiEmbrace: '/src/assets/images/chibi_embrace_scene_1798233084449.jpg',
-  roseBridge: '/src/assets/images/rose_castle_bridge_1798233086132.jpg',
-  chibiLetter: '/src/assets/images/chibi_letter_scene_1798233087445.jpg',
-  chibiGift: '/src/assets/images/chibi_gift_scene_1798233087265.jpg',
-  skyLanterns: '/src/assets/images/enchanted_sky_lanterns_1798233088366.jpg',
-  galleryPier: '/src/assets/images/gallery_starlit_pier_1798234657781.jpg',
-  galleryArch: '/src/assets/images/gallery_rose_arch_1798234658585.jpg',
-  galleryCherry: '/src/assets/images/gallery_cherry_twilight_1798234659952.jpg',
-  galleryTea: '/src/assets/images/gallery_candle_tea_1798234659860.jpg',
-  galleryPiano: '/src/assets/images/gallery_music_piano_1798236596144.jpg',
-  gallerySwing: '/src/assets/images/gallery_starlight_swing_1798236596241.jpg',
+  heroMoonlit: `${BASE_URL}src/assets/images/hero_moonlit_couple_1798233085340.jpg`,
+  chibiEmbrace: `${BASE_URL}src/assets/images/chibi_embrace_scene_1798233084449.jpg`,
+  roseBridge: `${BASE_URL}src/assets/images/rose_castle_bridge_1798233086132.jpg`,
+  chibiLetter: `${BASE_URL}src/assets/images/chibi_letter_scene_1798233087445.jpg`,
+  chibiGift: `${BASE_URL}src/assets/images/chibi_gift_scene_1798233087265.jpg`,
+  skyLanterns: `${BASE_URL}src/assets/images/enchanted_sky_lanterns_1798233088366.jpg`,
+  galleryPier: `${BASE_URL}src/assets/images/gallery_starlit_pier_1798234657781.jpg`,
+  galleryArch: `${BASE_URL}src/assets/images/gallery_rose_arch_1798234658585.jpg`,
+  galleryCherry: `${BASE_URL}src/assets/images/gallery_cherry_twilight_1798234659952.jpg`,
+  galleryTea: `${BASE_URL}src/assets/images/gallery_candle_tea_1798234659860.jpg`,
+  galleryPiano: `${BASE_URL}src/assets/images/gallery_music_piano_1798236596144.jpg`,
+  gallerySwing: `${BASE_URL}src/assets/images/gallery_starlight_swing_1798236596241.jpg`,
 } as const;
 
 export interface PhotoMemory {
@@ -41,7 +43,7 @@ export interface PhotoMemory {
 export const PHOTO_MEMORIES: PhotoMemory[] = [
   {
     id: 1,
-    src: '/assets/aistudio/9_c274b5fa.jpg',
+    src: `${BASE_URL}assets/aistudio/9_c274b5fa.jpg`,
     fallbackSrc: ART_ASSETS.heroMoonlit,
     filename: '9.jpg',
     caption: 'أحلى صورة في الدنيا — إحنا سوا',
@@ -51,7 +53,7 @@ export const PHOTO_MEMORIES: PhotoMemory[] = [
   },
   {
     id: 2,
-    src: '/assets/aistudio/2_8d8588f2.jpg',
+    src: `${BASE_URL}assets/aistudio/2_8d8588f2.jpg`,
     fallbackSrc: ART_ASSETS.galleryPier,
     filename: '2.jpg',
     caption: 'نور القمر في صورتك',
@@ -60,7 +62,7 @@ export const PHOTO_MEMORIES: PhotoMemory[] = [
   },
   {
     id: 3,
-    src: '/assets/aistudio/10_87a6fcd5.jpg',
+    src: `${BASE_URL}assets/aistudio/10_87a6fcd5.jpg`,
     fallbackSrc: ART_ASSETS.roseBridge,
     filename: '10.jpg',
     caption: 'إيدينا في قلب واحد للأبد',
@@ -70,7 +72,7 @@ export const PHOTO_MEMORIES: PhotoMemory[] = [
   },
   {
     id: 4,
-    src: '/assets/aistudio/1_a3865955.jpg',
+    src: `${BASE_URL}assets/aistudio/1_a3865955.jpg`,
     fallbackSrc: ART_ASSETS.galleryCherry,
     filename: '1.jpg',
     caption: 'وردتي اللي بتنور أي مكان',
@@ -79,7 +81,7 @@ export const PHOTO_MEMORIES: PhotoMemory[] = [
   },
   {
     id: 5,
-    src: '/assets/aistudio/3_ae8b5e83.jpg',
+    src: `${BASE_URL}assets/aistudio/3_ae8b5e83.jpg`,
     fallbackSrc: ART_ASSETS.galleryArch,
     filename: '3.jpg',
     caption: 'الهدوء اللي قلبي بيرتاح فيه',
@@ -88,7 +90,7 @@ export const PHOTO_MEMORIES: PhotoMemory[] = [
   },
   {
     id: 6,
-    src: '/assets/aistudio/7_8662ec4a.jpg',
+    src: `${BASE_URL}assets/aistudio/7_8662ec4a.jpg`,
     fallbackSrc: ART_ASSETS.galleryTea,
     filename: '7.jpg',
     caption: 'يا أحلى فيونكة وأحن قلب',
@@ -97,7 +99,7 @@ export const PHOTO_MEMORIES: PhotoMemory[] = [
   },
   {
     id: 7,
-    src: '/assets/aistudio/6_cccb3186.jpg',
+    src: `${BASE_URL}assets/aistudio/6_cccb3186.jpg`,
     fallbackSrc: ART_ASSETS.skyLanterns,
     filename: '6.jpg',
     caption: 'شياكة دعسوقتي وروقانها',
@@ -106,7 +108,7 @@ export const PHOTO_MEMORIES: PhotoMemory[] = [
   },
   {
     id: 8,
-    src: '/assets/aistudio/8_05b1120c.jpg',
+    src: `${BASE_URL}assets/aistudio/8_05b1120c.jpg`,
     fallbackSrc: ART_ASSETS.chibiEmbrace,
     filename: '8.jpg',
     caption: 'أرق ابتسامة في حياتي',
@@ -115,7 +117,7 @@ export const PHOTO_MEMORIES: PhotoMemory[] = [
   },
   {
     id: 9,
-    src: '/assets/aistudio/5_8506ffd4.jpg',
+    src: `${BASE_URL}assets/aistudio/5_8506ffd4.jpg`,
     fallbackSrc: ART_ASSETS.galleryPiano,
     filename: '5.jpg',
     caption: 'جمالك في كل تفصيلة هادية',
@@ -124,7 +126,7 @@ export const PHOTO_MEMORIES: PhotoMemory[] = [
   },
   {
     id: 10,
-    src: '/assets/aistudio/4_f2b63a25.jpg',
+    src: `${BASE_URL}assets/aistudio/4_f2b63a25.jpg`,
     fallbackSrc: ART_ASSETS.gallerySwing,
     filename: '4.jpg',
     caption: 'ذكرى ما بتقدمش في قلبي',
